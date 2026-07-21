@@ -53,7 +53,7 @@ const TOURNAMENT_NARRATIVE = [
     label: "Thu 20 Nov",
     score: "12 \u2013 9",
     heading: "Underdogs. One turnover. Done.",
-    body: "Canada entered the bracket undefeated \u2014 the tournament\u2019s form team, consistent and widely expected to reach the medal round. Czech Republic were clear underdogs. Through the opening exchanges, both teams traded points evenly, with Canada taking an early lead before Czech pulled level at 5\u20135. Then, in the game\u2019s defining stretch, Czech scored three consecutive points \u2014 racing to 7\u20135 \u2014 committing just a single offensive turnover across the entire game. Canada never found an answer. The final score, 12\u20139, flatters Canada.",
+    body: "Canada entered the bracket undefeated \u2014 the tournament\u2019s form team, consistent and widely expected to reach the medal round. Czech Republic were clear underdogs. Through the opening exchanges, both teams traded points evenly, with Canada taking an early lead before Czech pulled level at 5\u20135. Then, in the game\u2019s defining stretch, Czech scored three consecutive points \u2014 racing to 7\u20135 \u2014 committing just a single offensive turnover across the entire game. Canada never found an answer, and Czech Republic saw it out 12\u20139.",
     canada: true, isBronze: false,
     gameData: CANADA_GAME,
     stats: [["1", "offensive turnover"], ["12\u20139", "final score"], ["3", "consecutive to break away"]],
@@ -665,7 +665,7 @@ function TeamPage({ onSelectPlayer, onOpenLightbox, t }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <div style={{ minHeight: "100vh", background: "#f5f4f0", paddingTop: 80 }}>
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "5rem 3rem 8rem" }}>
+      <div className="pad-x" style={{ maxWidth: 900, margin: "0 auto", padding: "5rem 3rem 8rem" }}>
         <Fade>
           <div style={{ marginBottom: "3rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "0.6rem" }}>
@@ -690,7 +690,7 @@ function TeamPage({ onSelectPlayer, onOpenLightbox, t }) {
           </div>
         </Fade>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: "1px", background: "rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.07)", borderRadius: "6px", overflow: "hidden" }}>
+        <div className="team-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: "1px", background: "rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.07)", borderRadius: "6px", overflow: "hidden" }}>
           {PLAYERS.map((player, i) => (
             <PlayerCard key={player.name} player={player} index={i} onClick={() => onSelectPlayer(player, i)} />
           ))}
@@ -749,7 +749,7 @@ function PlayerPage({ player, playerIndex, hasPrev, hasNext, onPrev, onNext, onB
   return (
     <div style={{ minHeight: "100vh", background: "#f5f4f0", paddingTop: 80 }}>
       {/* Top bar */}
-      <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", alignItems: "center", padding: "1.1rem 3rem", background: "rgba(245,244,240,0.94)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(0,0,0,0.08)", gap: "1rem" }}>
+      <div className="player-topbar" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", alignItems: "center", padding: "1.1rem 3rem", background: "rgba(245,244,240,0.94)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(0,0,0,0.08)", gap: "1rem" }}>
         <button onClick={onBack}
           style={{ display: "flex", alignItems: "center", gap: "0.6rem", background: "none", border: "none", color: "rgba(10,10,10,0.55)", cursor: "pointer", fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", padding: 0, transition: "color 0.2s", flexShrink: 0 }}
           onMouseEnter={e => e.currentTarget.style.color = "rgba(10,10,10,0.9)"}
@@ -761,7 +761,7 @@ function PlayerPage({ player, playerIndex, hasPrev, hasNext, onPrev, onNext, onB
         {/* Player navigator: ← name → */}
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.9rem" }}>
           <NavBtn enabled={hasPrev} onClick={onPrev} char="&#8249;" side="left" />
-          <span style={{ fontSize: "0.78rem", fontWeight: 400, color: "rgba(10,10,10,0.75)", letterSpacing: "0.04em", minWidth: 160, textAlign: "center" }}>{player.name}</span>
+          <span className="player-navname" style={{ fontSize: "0.78rem", fontWeight: 400, color: "rgba(10,10,10,0.75)", letterSpacing: "0.04em", minWidth: 160, textAlign: "center" }}>{player.name}</span>
           <NavBtn enabled={hasNext} onClick={onNext} char="&#8250;" side="right" />
         </div>
 
@@ -779,8 +779,8 @@ function PlayerPage({ player, playerIndex, hasPrev, hasNext, onPrev, onNext, onB
         />
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "65%", background: "linear-gradient(to top, rgba(245,244,240,1) 0%, rgba(245,244,240,0) 100%)" }} />
       </div>
-      <div style={{ maxWidth: 860, margin: "0 auto", padding: "2rem 3rem 8rem" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "start" }}>
+      <div className="pad-x" style={{ maxWidth: 860, margin: "0 auto", padding: "2rem 3rem 8rem" }}>
+        <div className="player-split" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5rem", alignItems: "start" }}>
 
           {/* Profile photo */}
           <Fade>
@@ -871,7 +871,7 @@ function PlayerPage({ player, playerIndex, hasPrev, hasNext, onPrev, onNext, onB
               <p style={{ fontSize: "0.58rem", letterSpacing: "0.28em", textTransform: "uppercase", color: "rgba(10,10,10,0.2)", marginBottom: "1.5rem" }}>
                 {t.player_photos} &middot; {playerPhotos.length}
               </p>
-              <div style={{ columnCount: 3, columnGap: "4px" }}>
+              <div className="masonry-3" style={{ columnCount: 3, columnGap: "4px" }}>
                 {playerPhotos.map((photo, i) => (
                   <div key={photo.file} style={{ breakInside: "avoid", marginBottom: "4px" }}>
                     <PhotoTile
@@ -892,12 +892,26 @@ function PlayerPage({ player, playerIndex, hasPrev, hasNext, onPrev, onNext, onB
 
 // ── APP ───────────────────────────────────────────────────────────────────────
 
+// ── RESPONSIVE HOOK ───────────────────────────────────────────────────────────
+function useIsMobile(bp = 760) {
+  const [m, setM] = useState(typeof window !== "undefined" ? window.innerWidth <= bp : false);
+  useEffect(() => {
+    const on = () => setM(window.innerWidth <= bp);
+    window.addEventListener("resize", on);
+    on();
+    return () => window.removeEventListener("resize", on);
+  }, [bp]);
+  return m;
+}
+
 export default function App() {
   const [page, setPage] = useState("home");
   const [activePlayer, setActivePlayer] = useState(null);
   const [lightbox, setLightbox] = useState(null);
   const [lang, setLang] = useState("en");
   const t = T[lang];
+  const isMobile = useIsMobile();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const openLightbox = (photos, index) => setLightbox({ photos, index });
   const closeLightbox = () => setLightbox(null);
@@ -942,6 +956,25 @@ export default function App() {
       ::-webkit-scrollbar-track { background:#f5f4f0; }
       ::-webkit-scrollbar-thumb { background:#bbb; border-radius:2px; }
       @keyframes fi { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+      html, body { overflow-x:hidden; max-width:100%; }
+      img, video, svg { max-width:100%; }
+      @media (max-width:760px){
+        section { padding-left:1.25rem!important; padding-right:1.25rem!important; }
+        .pad-x { padding-left:1.25rem!important; padding-right:1.25rem!important; }
+        .meta-bar { flex-direction:column!important; align-items:flex-start!important; gap:0.3rem!important; padding-left:1.25rem!important; padding-right:1.25rem!important; }
+        .meta-bar span { letter-spacing:0.1em!important; }
+        .site-footer { flex-direction:column!important; gap:0.55rem!important; text-align:center; padding:1.5rem 1.25rem!important; }
+        .tl-line { left:60px!important; }
+        .tl-label { width:60px!important; padding-right:0.55rem!important; }
+        .tl-content { padding-left:1.05rem!important; }
+        .tl-card { padding:1.2rem!important; }
+        .player-split { grid-template-columns:1fr!important; gap:2rem!important; }
+        .masonry-4 { column-count:2!important; }
+        .masonry-3 { column-count:2!important; }
+        .team-grid { grid-template-columns:1fr 1fr!important; }
+        .player-topbar { padding-left:1.1rem!important; padding-right:1.1rem!important; gap:0.5rem!important; }
+        .player-navname { min-width:0!important; }
+      }
     `;
     document.head.appendChild(s);
     return () => document.head.removeChild(s);
@@ -951,44 +984,71 @@ export default function App() {
   const resultsByPhase = phases.map(p => ({ phase: p, games: WBUC_RESULTS.filter(r => r.phase === p) }));
 
   // Shared nav
+  const NAV_ITEMS = [
+    { label: t.nav_wbuc,       action: () => goHome("WBUC") },
+    { label: t.nav_results,    action: () => goHome("Results") },
+    { label: t.nav_bracket,    action: () => goHome("Bracket") },
+    { label: t.nav_gallery,    action: () => goHome("Gallery") },
+    { label: t.nav_after,      action: () => goHome("After") },
+    { label: t.emotions_label, action: () => goHome("Emotions") },
+    { label: t.nav_team,       action: goTeam, active: page === "team" || page === "player" },
+  ];
+  const LangToggle = () => (
+    <div style={{ display: "flex", background: "rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.1)", borderRadius: "3px", overflow: "hidden" }}>
+      {["en", "cz"].map((l) => (
+        <button key={l} onClick={() => setLang(l)}
+          style={{ padding: "0.3rem 0.55rem", background: lang === l ? "rgba(0,0,0,0.1)" : "transparent", border: "none", cursor: "pointer", fontSize: "0.6rem", fontWeight: lang === l ? 500 : 300, color: lang === l ? "rgba(10,10,10,0.9)" : "rgba(10,10,10,0.45)", letterSpacing: "0.08em", textTransform: "uppercase", transition: "all 0.2s" }}
+        >{l}</button>
+      ))}
+    </div>
+  );
   const Nav = () => (
-    <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1.1rem 2rem", background: "rgba(245,244,240,0.94)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(0,0,0,0.08)", gap: "1rem" }}>
-      <button onClick={() => goHome()} style={{ background: "none", border: "none", cursor: "pointer", padding: 0, flexShrink: 0 }}>
+    <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", justifyContent: "space-between", alignItems: "center", padding: isMobile ? "0.8rem 1.25rem" : "1.1rem 2rem", background: "rgba(245,244,240,0.94)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(0,0,0,0.08)", gap: "1rem" }}>
+      <button onClick={() => { goHome(); setMenuOpen(false); }} style={{ background: "none", border: "none", cursor: "pointer", padding: 0, flexShrink: 0 }}>
         <span style={{ fontSize: "0.85rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(10,10,10,0.9)" }}>Czech Mixed</span>
       </button>
-      <ul style={{ display: "flex", gap: "1.8rem", listStyle: "none" }}>
-        {[
-          { label: t.nav_wbuc,     action: () => goHome("WBUC") },
-          { label: t.nav_results,  action: () => goHome("Results") },
-          { label: t.nav_bracket,  action: () => goHome("Bracket") },
-          { label: t.nav_gallery,  action: () => goHome("Gallery") },
-          { label: t.nav_after,    action: () => goHome("After") },
-          { label: t.emotions_label, action: () => goHome("Emotions") },
-          { label: t.nav_team,     action: goTeam, active: page === "team" || page === "player" },
-        ].map(({ label, action, active }) => (
-          <li key={label}>
-            <button onClick={action}
-              style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.72rem", fontWeight: 300, color: active ? "rgba(10,10,10,0.9)" : "rgba(10,10,10,0.45)", letterSpacing: "0.05em", transition: "color 0.25s", padding: 0 }}
-              onMouseEnter={e => e.target.style.color = "rgba(10,10,10,0.9)"}
-              onMouseLeave={e => e.target.style.color = active ? "rgba(10,10,10,0.9)" : "rgba(10,10,10,0.45)"}
-            >{label}</button>
-          </li>
-        ))}
-      </ul>
-      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
-        {/* CZ / EN toggle */}
-        <div style={{ display: "flex", background: "rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.1)", borderRadius: "3px", overflow: "hidden" }}>
-          {["en", "cz"].map((l) => (
-            <button key={l} onClick={() => setLang(l)}
-              style={{ padding: "0.3rem 0.55rem", background: lang === l ? "rgba(0,0,0,0.1)" : "transparent", border: "none", cursor: "pointer", fontSize: "0.6rem", fontWeight: lang === l ? 500 : 300, color: lang === l ? "rgba(10,10,10,0.9)" : "rgba(10,10,10,0.45)", letterSpacing: "0.08em", textTransform: "uppercase", transition: "all 0.2s" }}
-            >{l}</button>
+
+      {!isMobile && (
+        <ul style={{ display: "flex", gap: "1.8rem", listStyle: "none" }}>
+          {NAV_ITEMS.map(({ label, action, active }) => (
+            <li key={label}>
+              <button onClick={action}
+                style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.72rem", fontWeight: 300, color: active ? "rgba(10,10,10,0.9)" : "rgba(10,10,10,0.45)", letterSpacing: "0.05em", transition: "color 0.25s", padding: 0 }}
+                onMouseEnter={e => e.target.style.color = "rgba(10,10,10,0.9)"}
+                onMouseLeave={e => e.target.style.color = active ? "rgba(10,10,10,0.9)" : "rgba(10,10,10,0.45)"}
+              >{label}</button>
+            </li>
           ))}
-        </div>
-        <button onClick={() => goHome("WBUC")} style={{ fontSize: "0.68rem", fontWeight: 400, letterSpacing: "0.1em", padding: "0.38rem 0.85rem", border: "1px solid rgba(255,170,51,0.4)", color: "#ffaa33", borderRadius: "3px", transition: "all 0.25s", background: "transparent", cursor: "pointer" }}
-          onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,170,51,0.1)"; e.currentTarget.style.borderColor = "rgba(255,170,51,0.8)"; }}
-          onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "rgba(255,170,51,0.4)"; }}
-        >{t.bronze_btn}</button>
+        </ul>
+      )}
+
+      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
+        <LangToggle />
+        {!isMobile && (
+          <button onClick={() => goHome("WBUC")} style={{ fontSize: "0.68rem", fontWeight: 400, letterSpacing: "0.1em", padding: "0.38rem 0.85rem", border: "1px solid rgba(255,170,51,0.4)", color: "#ffaa33", borderRadius: "3px", transition: "all 0.25s", background: "transparent", cursor: "pointer" }}
+            onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,170,51,0.1)"; e.currentTarget.style.borderColor = "rgba(255,170,51,0.8)"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "rgba(255,170,51,0.4)"; }}
+          >{t.bronze_btn}</button>
+        )}
+        {isMobile && (
+          <button aria-label="Menu" onClick={() => setMenuOpen(o => !o)} style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 5, width: 40, height: 40, background: "none", border: "1px solid rgba(0,0,0,0.12)", borderRadius: "6px", cursor: "pointer", padding: "0 9px", flexShrink: 0 }}>
+            <span style={{ display: "block", height: 1.5, background: "rgba(10,10,10,0.7)", borderRadius: 2, transition: "transform 0.25s", transform: menuOpen ? "translateY(6.5px) rotate(45deg)" : "none" }} />
+            <span style={{ display: "block", height: 1.5, background: "rgba(10,10,10,0.7)", borderRadius: 2, opacity: menuOpen ? 0 : 1, transition: "opacity 0.2s" }} />
+            <span style={{ display: "block", height: 1.5, background: "rgba(10,10,10,0.7)", borderRadius: 2, transition: "transform 0.25s", transform: menuOpen ? "translateY(-6.5px) rotate(-45deg)" : "none" }} />
+          </button>
+        )}
       </div>
+
+      {isMobile && menuOpen && (
+        <div style={{ position: "fixed", top: 57, left: 0, right: 0, background: "rgba(245,244,240,0.98)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(0,0,0,0.08)", padding: "0.4rem 1.25rem 1.1rem", display: "flex", flexDirection: "column", zIndex: 99, boxShadow: "0 12px 30px rgba(0,0,0,0.08)" }}>
+          {NAV_ITEMS.map(({ label, action, active }) => (
+            <button key={label} onClick={() => { action(); setMenuOpen(false); }}
+              style={{ background: "none", border: "none", borderBottom: "1px solid rgba(0,0,0,0.05)", cursor: "pointer", fontSize: "0.95rem", fontWeight: 400, color: active ? "#c07a00" : "rgba(10,10,10,0.72)", letterSpacing: "0.03em", padding: "0.9rem 0.2rem", textAlign: "left" }}
+            >{label}</button>
+          ))}
+          <button onClick={() => { goHome("WBUC"); setMenuOpen(false); }} style={{ marginTop: "0.9rem", fontSize: "0.8rem", fontWeight: 500, letterSpacing: "0.1em", padding: "0.75rem", border: "1px solid rgba(255,170,51,0.5)", color: "#ffaa33", borderRadius: "5px", background: "rgba(255,170,51,0.06)", cursor: "pointer", textAlign: "center" }}>{t.bronze_btn}</button>
+        </div>
+      )}
     </nav>
   );
 
@@ -1065,7 +1125,7 @@ export default function App() {
           style={{ width: "100%", height: "70vh", objectFit: "cover", objectPosition: "center top", display: "block" }}
         />
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.85rem 2.5rem", borderBottom: "1px solid rgba(0,0,0,0.05)" }}>
+      <div className="meta-bar" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.85rem 2.5rem", borderBottom: "1px solid rgba(0,0,0,0.05)" }}>
         <span style={{ fontSize: "0.56rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(10,10,10,0.28)", fontFamily: "monospace" }}>Czech Mixed · Portimão, Portugal · November 2025</span>
         <span style={{ fontSize: "0.56rem", letterSpacing: "0.12em", color: "rgba(10,10,10,0.14)", fontFamily: "monospace" }}>World Beach Ultimate Championship</span>
       </div>
@@ -1076,13 +1136,13 @@ export default function App() {
           <Fade><SectionHeader num="01" label={t.s01} sub={t.s01sub} /></Fade>
 
           <div style={{ position: "relative" }}>
-            <div style={{ position: "absolute", left: 110, top: 0, bottom: 0, width: 1, background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.08) 10%, rgba(0,0,0,0.08) 90%, transparent)", pointerEvents: "none" }} />
+            <div className="tl-line" style={{ position: "absolute", left: 110, top: 0, bottom: 0, width: 1, background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.08) 10%, rgba(0,0,0,0.08) 90%, transparent)", pointerEvents: "none" }} />
 
             {TOURNAMENT_NARRATIVE.map((block, i) => (
               <Fade key={block.phase} delay={i * 0.08}>
                 <div style={{ display: "flex", gap: 0, position: "relative" }}>
                   {/* Left: label + score */}
-                  <div style={{ width: 110, flexShrink: 0, paddingRight: "1.5rem", paddingTop: "0.15rem", textAlign: "right" }}>
+                  <div className="tl-label" style={{ width: 110, flexShrink: 0, paddingRight: "1.5rem", paddingTop: "0.15rem", textAlign: "right" }}>
                     <p style={{ fontSize: "0.58rem", letterSpacing: "0.15em", textTransform: "uppercase", color: block.canada ? "#ffaa33" : block.isBronze ? "rgba(255,170,51,0.6)" : "rgba(100,150,255,0.6)", marginBottom: "0.3rem", lineHeight: 1.3 }}>{block.phase}</p>
                     <p style={{ fontFamily: "monospace", fontSize: block.canada ? "1.1rem" : "0.85rem", fontWeight: block.canada ? 500 : 300, color: block.canada ? "#ffaa33" : block.isBronze ? "rgba(255,170,51,0.8)" : "rgba(10,10,10,0.5)", lineHeight: 1 }}>{block.score}</p>
                   </div>
@@ -1091,16 +1151,16 @@ export default function App() {
                     <div style={{ position: "absolute", top: "0.4rem", left: -6, width: 13, height: 13, borderRadius: "50%", background: block.canada ? "#ffaa33" : block.isBronze ? "rgba(255,170,51,0.5)" : "rgba(0,0,0,0.1)", border: `1px solid ${block.canada ? "#ffaa33" : block.isBronze ? "rgba(255,170,51,0.4)" : "rgba(0,0,0,0.1)"}`, boxShadow: block.canada ? "0 0 12px rgba(255,170,51,0.4)" : "none" }} />
                   </div>
                   {/* Right: content */}
-                  <div style={{ flex: 1, paddingLeft: "2.5rem", paddingBottom: block.canada || block.isBronze ? "2rem" : "3.5rem" }}>
+                  <div className="tl-content" style={{ flex: 1, paddingLeft: "2.5rem", paddingBottom: block.canada || block.isBronze ? "2rem" : "3.5rem" }}>
                     {block.canada ? (
-                      <div style={{ background: "rgba(255,170,51,0.04)", border: "1px solid rgba(255,170,51,0.2)", borderRadius: "8px", padding: "2rem", position: "relative", overflow: "hidden" }}>
+                      <div className="tl-card" style={{ background: "rgba(255,170,51,0.04)", border: "1px solid rgba(255,170,51,0.2)", borderRadius: "8px", padding: "2rem", position: "relative", overflow: "hidden" }}>
                         <div style={{ position: "absolute", top: 0, right: 0, width: 200, height: 200, background: "radial-gradient(circle, rgba(255,170,51,0.06) 0%, transparent 70%)", pointerEvents: "none" }} />
                         <p style={{ fontSize: "0.55rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(255,170,51,0.5)", marginBottom: "0.7rem" }}>{block.label}</p>
                         <h3 style={{ fontSize: "1.25rem", fontWeight: 400, color: "rgba(10,10,10,0.88)", marginBottom: "1rem", lineHeight: 1.25 }}>{block.heading}</h3>
                         <p style={{ fontSize: "0.85rem", color: "rgba(10,10,10,0.65)", lineHeight: 1.9, marginBottom: "1.4rem" }}>{block.body}</p>
                         <div style={{ borderLeft: "3px solid rgba(255,170,51,0.45)", paddingLeft: "1.2rem", marginBottom: "1.8rem" }}>
                           <p style={{ fontSize: "0.98rem", fontWeight: 300, color: "rgba(10,10,10,0.45)", lineHeight: 1.65, fontStyle: "italic" }}>
-                            &#8220;The final score, 12&#8211;9, flatters Canada.&#8221;
+                            &#8220;One offensive turnover in the entire game &#8212; against the tournament&#8217;s form team.&#8221;
                           </p>
                         </div>
                         <div style={{ marginBottom: "1.8rem", borderRadius: "4px", overflow: "hidden", background: "rgba(0,0,0,0.3)", padding: "1rem 0.5rem 0.5rem" }}>
@@ -1224,7 +1284,7 @@ export default function App() {
             <p style={{ fontSize: "0.58rem", letterSpacing: "0.3em", textTransform: "uppercase", color: "rgba(10,10,10,0.38)", margin: "1.5rem 0 1.2rem" }}>
               {t.gallery_hint}
             </p>
-            <div style={{ columnCount: 4, columnGap: "3px" }}>
+            <div className="masonry-4" style={{ columnCount: 4, columnGap: "3px" }}>
               {ALL_PHOTOS.map((photo, i) => (
                 <div key={photo.file} style={{ breakInside: "avoid", marginBottom: "3px" }}>
                   <PhotoTile photo={photo} onClick={() => openLightbox(GALLERY, i + 1)} />
@@ -1262,7 +1322,7 @@ export default function App() {
           {AFTER_PHOTOS.length > 0 && (
             <Fade delay={0.15}>
               <p style={{ fontSize: "0.52rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(10,10,10,0.2)", margin: "2.5rem 0 1rem" }}>Moments</p>
-              <div style={{ columnCount: 3, columnGap: "4px" }}>
+              <div className="masonry-3" style={{ columnCount: 3, columnGap: "4px" }}>
                 {AFTER_PHOTOS.map((photo, i) => (
                   <div key={photo.file} style={{ breakInside: "avoid", marginBottom: "4px" }}>
                     <PhotoTile
@@ -1341,7 +1401,7 @@ export default function App() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1.8rem 3rem", borderTop: "1px solid rgba(0,0,0,0.04)" }}>
+      <footer className="site-footer" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1.8rem 3rem", borderTop: "1px solid rgba(0,0,0,0.04)" }}>
         <span style={{ fontSize: "0.82rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(10,10,10,0.7)" }}>Czech Mixed</span>
         <span style={{ fontFamily: "monospace", fontSize: "0.58rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(10,10,10,0.15)" }}>Czech Republic &middot; National Mixed Team</span>
         <span style={{ fontFamily: "monospace", fontSize: "0.6rem", letterSpacing: "0.08em", color: "rgba(255,170,51,0.6)" }}>WBUC Portim&#227;o 2025 &middot; &#x1F949;</span>
