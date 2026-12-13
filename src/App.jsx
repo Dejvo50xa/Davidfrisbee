@@ -20,14 +20,14 @@ const WBUC_RESULTS = [
 
 // Point-by-point score progression
 const CANADA_GAME = {
-  czs: [0,0,1,1,2,2,3,3,4,4,5,6,7,7,8,8,9,9,10,10,11,12],
-  ops: [0,1,1,2,2,3,3,4,4,5,5,5,5,6,6,7,7,8,8,9,9,9],
+  czs: [0,1,1,2,2,3,3,4,4,5,5,6,7,8,8,9,9,10,10,11,11,12],
+  ops: [0,0,1,1,2,2,3,3,4,4,5,5,5,5,6,6,7,7,8,8,9,9],
   opName: "Canada",
 };
 
 const BRONZE_GAME = {
-  czs: [0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8,9,9,10,10,11,12],
-  ops: [0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,9,9,10,10,11,11,11],
+  czs: [0,1,2,2,3,3,4,4,5,5,6,6,7,7,7,8,8,9,9,10,10,11,11,12],
+  ops: [0,0,0,1,1,2,2,3,3,4,4,5,5,6,7,7,8,8,9,9,10,10,11,11],
   opName: "Spain",
 };
 
@@ -52,18 +52,18 @@ const TOURNAMENT_NARRATIVE = [
     phase: "vs Canada",
     label: "Thu 20 Nov",
     score: "12 \u2013 9",
-    heading: "Underdogs. One turnover. Done.",
-    body: "Canada entered the bracket undefeated \u2014 the tournament\u2019s form team, consistent and widely expected to reach the medal round. Czech Republic were clear underdogs. Through the opening exchanges, both teams traded points evenly, with Canada taking an early lead before Czech pulled level at 5\u20135. Then, in the game\u2019s defining stretch, Czech scored three consecutive points \u2014 racing to 7\u20135 \u2014 committing just a single offensive turnover across the entire game. Canada never found an answer, and Czech Republic saw it out 12\u20139.",
+    heading: "Ahead from the first point.",
+    body: "Canada came into the quarterfinal 9\u20130 and seeded 8th; Czechia were seeded 18th. Czechia broke on the very first point and never gave up the lead. Canada drew level five times, up to 5\u20135, before Czechia scored three in a row: a hold to 6\u20135, a break to 7\u20135 just before half and another hold to 8\u20135 after it. Czechia scored on all 10 of its offensive points and Canada did not get a single break. The last points took up to eight minutes each, and Czechia closed it out 12\u20139. It was Canada\u2019s only loss of the tournament.",
     canada: true, isBronze: false,
     gameData: CANADA_GAME,
-    stats: [["1", "offensive turnover"], ["12\u20139", "final score"], ["3", "consecutive to break away"]],
+    stats: [["10 / 10", "offensive points scored"], ["2 \u2013 0", "breaks (CZE \u2013 CAN)"], ["12\u20139", "final score"]],
   },
   {
     phase: "Bronze Medal",
     label: "Fri 21 Nov \u00b7 Portim\u00e3o",
     score: "12 \u2013 11",
     heading: "The hardest game.",
-    body: "After a 6\u201310 semifinal loss to Australia, Czech Republic faced Spain in the bronze medal match \u2014 the same team that had beaten them 8\u20139 in pool play. This time, it went to the very edge. Spain led three times in the second half \u2014 first at 9\u20138, then 10\u20139, then 11\u201310 \u2014 and each time Czech found the answer. With the score level at 11\u201311, one final point would decide everything. Czech Republic got it. 12\u201311. Every point earned. Nothing given. What the scoreboard couldn\u2019t tell you is what it felt like to stand on that sand with a bronze medal.",
+    body: "After a 6\u201310 semifinal loss to Australia, Czechia met Spain in the bronze medal match: the second seed, and the team that had beaten them 8\u20139 in pool play. Czechia scored the first two points and led the whole game, but Spain kept coming back and tied it at 7\u20137, 8\u20138, 9\u20139, 10\u201310 and 11\u201311. With the score at 11\u201311, one point decided the medal, and Czechia scored it. 12\u201311. What the scoreboard couldn\u2019t tell you is what it felt like to stand on that sand with a bronze medal.",
     canada: false, isBronze: true,
     gameData: BRONZE_GAME,
   },
@@ -408,32 +408,32 @@ function ScoreChart({ data, annotations = [] }) {
       </defs>
       {/* Grid — always visible */}
       {[0, 3, 6, 9, 12].filter(s => s <= maxScore).map(s => (
-        <line key={s} x1={pad.l} y1={py(s)} x2={W - pad.r} y2={py(s)} stroke="rgba(0,0,0,0.08)" strokeWidth={1} />
+        <line key={s} x1={pad.l} y1={py(s)} x2={W - pad.r} y2={py(s)} stroke="rgba(0,0,0,0.1)" strokeWidth={1} />
       ))}
       {[0, 6, 12].filter(s => s <= maxScore).map(s => (
-        <text key={s} x={pad.l - 5} y={py(s) + 3.5} textAnchor="end" fontSize={8} fill="rgba(0,0,0,0.3)" fontFamily="monospace">{s}</text>
+        <text key={s} x={pad.l - 5} y={py(s) + 3.5} textAnchor="end" fontSize={8} fill="rgba(0,0,0,0.55)" fontFamily="monospace">{s}</text>
       ))}
       {/* Animated paths */}
       <g clipPath={`url(#${clipId})`}>
-        <path d={`${toPath(ops)} L ${px(n-1)} ${py(0)} L ${px(0)} ${py(0)} Z`} fill="rgba(255,90,90,0.04)" />
-        <path d={`${toPath(czs)} L ${px(n-1)} ${py(0)} L ${px(0)} ${py(0)} Z`} fill="rgba(100,150,255,0.06)" />
-        <path d={toPath(ops)} fill="none" stroke="rgba(255,90,90,0.55)" strokeWidth={1.5} strokeLinejoin="round" />
-        <path d={toPath(czs)} fill="none" stroke="rgba(100,153,255,0.95)" strokeWidth={2} strokeLinejoin="round" />
+        <path d={`${toPath(ops)} L ${px(n-1)} ${py(0)} L ${px(0)} ${py(0)} Z`} fill="rgba(220,70,70,0.06)" />
+        <path d={`${toPath(czs)} L ${px(n-1)} ${py(0)} L ${px(0)} ${py(0)} Z`} fill="rgba(60,110,230,0.1)" />
+        <path d={toPath(ops)} fill="none" stroke="#d9534f" strokeWidth={2} strokeLinejoin="round" />
+        <path d={toPath(czs)} fill="none" stroke="#2f6fe4" strokeWidth={2.4} strokeLinejoin="round" />
         {annotations.map(({ i, label, cze }, idx) => {
           const x = px(i), y = cze ? py(czs[i]) : py(ops[i]);
           return (
             <g key={idx}>
-              <circle cx={x} cy={y} r={3.5} fill={cze ? "#6699ff" : "rgba(255,90,90,0.9)"} />
-              <text x={x} y={cze ? y - 9 : y + 14} textAnchor="middle" fontSize={7.5} fill="rgba(0,0,0,0.45)" fontFamily="monospace">{label}</text>
+              <circle cx={x} cy={y} r={3.5} fill={cze ? "#2f6fe4" : "#d9534f"} />
+              <text x={x} y={cze ? y - 9 : y + 14} textAnchor="middle" fontSize={8} fill="rgba(0,0,0,0.75)" fontFamily="monospace">{label}</text>
             </g>
           );
         })}
       </g>
       {/* Legend — always visible */}
-      <line x1={pad.l} y1={H - 10} x2={pad.l + 18} y2={H - 10} stroke="rgba(100,153,255,0.9)" strokeWidth={2} />
-      <text x={pad.l + 22} y={H - 6} fontSize={8} fill="rgba(0,0,0,0.35)" fontFamily="monospace">CZE</text>
-      <line x1={pad.l + 60} y1={H - 10} x2={pad.l + 78} y2={H - 10} stroke="rgba(255,90,90,0.55)" strokeWidth={1.5} />
-      <text x={pad.l + 82} y={H - 6} fontSize={8} fill="rgba(0,0,0,0.35)" fontFamily="monospace">{opName}</text>
+      <line x1={pad.l} y1={H - 10} x2={pad.l + 18} y2={H - 10} stroke="#2f6fe4" strokeWidth={2} />
+      <text x={pad.l + 22} y={H - 6} fontSize={8} fill="rgba(0,0,0,0.65)" fontFamily="monospace">CZE</text>
+      <line x1={pad.l + 60} y1={H - 10} x2={pad.l + 78} y2={H - 10} stroke="#d9534f" strokeWidth={2} />
+      <text x={pad.l + 82} y={H - 6} fontSize={8} fill="rgba(0,0,0,0.65)" fontFamily="monospace">{opName}</text>
     </svg>
   );
 }
@@ -466,8 +466,8 @@ const BRACKET_ROUNDS = (t) => [
   {
     label: t.bracket_f,
     matches: [
-      { top: { name: "Australia", seed: 7 }, topS: 7, bot: { name: "Germany",  seed: 5 }, botS: 13, winner: "bot", gold: true },
-      { top: { name: "Czechia",   seed: 18 }, topS: 12, bot: { name: "Spain",    seed: 8 }, botS: 11, winner: "top", cze: true, bronze: true },
+      { top: { name: "Australia", seed: 7 }, topS: 7, bot: { name: "Germany",  seed: 4 }, botS: 13, winner: "bot", gold: true },
+      { top: { name: "Czechia",   seed: 18 }, topS: 12, bot: { name: "Spain",    seed: 2 }, botS: 11, winner: "top", cze: true, bronze: true },
     ],
   },
 ];
@@ -1005,7 +1005,7 @@ export default function App() {
   const Nav = () => (
     <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, display: "flex", justifyContent: "space-between", alignItems: "center", padding: isMobile ? "0.8rem 1.25rem" : "1.1rem 2rem", background: "rgba(245,244,240,0.94)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(0,0,0,0.08)", gap: "1rem" }}>
       <button onClick={() => { goHome(); setMenuOpen(false); }} style={{ background: "none", border: "none", cursor: "pointer", padding: 0, flexShrink: 0 }}>
-        <span style={{ fontSize: "0.85rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(10,10,10,0.9)" }}>Czech Mixed</span>
+        <span style={{ fontSize: "0.85rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(10,10,10,0.9)" }}>WBUC2025</span>
       </button>
 
       {!isMobile && (
@@ -1143,7 +1143,7 @@ export default function App() {
                 <div style={{ display: "flex", gap: 0, position: "relative" }}>
                   {/* Left: label + score */}
                   <div className="tl-label" style={{ width: 110, flexShrink: 0, paddingRight: "1.5rem", paddingTop: "0.15rem", textAlign: "right" }}>
-                    <p style={{ fontSize: "0.58rem", letterSpacing: "0.15em", textTransform: "uppercase", color: block.canada ? "#ffaa33" : block.isBronze ? "rgba(255,170,51,0.6)" : "rgba(100,150,255,0.6)", marginBottom: "0.3rem", lineHeight: 1.3 }}>{block.phase}</p>
+                    <p style={{ fontSize: "0.58rem", letterSpacing: "0.15em", textTransform: "uppercase", color: block.canada ? "#ffaa33" : block.isBronze ? "#c47a0c" : "rgba(100,150,255,0.6)", marginBottom: "0.3rem", lineHeight: 1.3 }}>{block.phase}</p>
                     <p style={{ fontFamily: "monospace", fontSize: block.canada ? "1.1rem" : "0.85rem", fontWeight: block.canada ? 500 : 300, color: block.canada ? "#ffaa33" : block.isBronze ? "rgba(255,170,51,0.8)" : "rgba(10,10,10,0.5)", lineHeight: 1 }}>{block.score}</p>
                   </div>
                   {/* Dot */}
@@ -1153,42 +1153,43 @@ export default function App() {
                   {/* Right: content */}
                   <div className="tl-content" style={{ flex: 1, paddingLeft: "2.5rem", paddingBottom: block.canada || block.isBronze ? "2rem" : "3.5rem" }}>
                     {block.canada ? (
-                      <div className="tl-card" style={{ background: "rgba(255,170,51,0.04)", border: "1px solid rgba(255,170,51,0.2)", borderRadius: "8px", padding: "2rem", position: "relative", overflow: "hidden" }}>
+                      <div className="tl-card" style={{ background: "#fffaf2", border: "1px solid rgba(214,140,30,0.35)", borderRadius: "8px", padding: "2rem", position: "relative", overflow: "hidden" }}>
                         <div style={{ position: "absolute", top: 0, right: 0, width: 200, height: 200, background: "radial-gradient(circle, rgba(255,170,51,0.06) 0%, transparent 70%)", pointerEvents: "none" }} />
-                        <p style={{ fontSize: "0.55rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(255,170,51,0.5)", marginBottom: "0.7rem" }}>{block.label}</p>
+                        <p style={{ fontSize: "0.6rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "#b8720a", marginBottom: "0.7rem" }}>{block.label}</p>
                         <h3 style={{ fontSize: "1.25rem", fontWeight: 400, color: "rgba(10,10,10,0.88)", marginBottom: "1rem", lineHeight: 1.25 }}>{block.heading}</h3>
-                        <p style={{ fontSize: "0.85rem", color: "rgba(10,10,10,0.65)", lineHeight: 1.9, marginBottom: "1.4rem" }}>{block.body}</p>
+                        <p style={{ fontSize: "0.88rem", color: "rgba(10,10,10,0.8)", lineHeight: 1.9, marginBottom: "1.4rem" }}>{block.body}</p>
                         <div style={{ borderLeft: "3px solid rgba(255,170,51,0.45)", paddingLeft: "1.2rem", marginBottom: "1.8rem" }}>
-                          <p style={{ fontSize: "0.98rem", fontWeight: 300, color: "rgba(10,10,10,0.45)", lineHeight: 1.65, fontStyle: "italic" }}>
-                            &#8220;One offensive turnover in the entire game &#8212; against the tournament&#8217;s form team.&#8221;
+                          <p style={{ fontSize: "0.98rem", fontWeight: 400, color: "rgba(10,10,10,0.7)", lineHeight: 1.65, fontStyle: "italic" }}>
+                            &#8220;Every offensive point scored, against a team that had won all nine of its games.&#8221;
                           </p>
                         </div>
-                        <div style={{ marginBottom: "1.8rem", borderRadius: "4px", overflow: "hidden", background: "rgba(0,0,0,0.3)", padding: "1rem 0.5rem 0.5rem" }}>
+                        <div style={{ marginBottom: "1.8rem", borderRadius: "4px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(0,0,0,0.08)", padding: "1rem 0.5rem 0.5rem" }}>
                           <ScoreChart data={CANADA_GAME} annotations={[
-                            { i: 10, label: "5\u20135", cze: true },
-                            { i: 12, label: "7\u20135 run", cze: true },
+                            { i: 1, label: "1\u20130 break", cze: true },
+                            { i: 10, label: "5\u20135", cze: false },
+                            { i: 13, label: "8\u20135", cze: true },
                             { i: 21, label: "12\u20139", cze: true },
                           ]} />
                         </div>
                         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
                           {block.stats.map(([v, l]) => (
-                            <div key={l} style={{ padding: "0.6rem 1rem", border: "1px solid rgba(255,170,51,0.15)", borderRadius: "4px", textAlign: "center" }}>
-                              <div style={{ fontSize: "1.1rem", fontWeight: 300, color: "#ffaa33", lineHeight: 1 }}>{v}</div>
-                              <div style={{ fontSize: "0.55rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(10,10,10,0.25)", marginTop: "0.3rem" }}>{l}</div>
+                            <div key={l} style={{ padding: "0.6rem 1rem", background: "#ffffff", border: "1px solid rgba(214,140,30,0.3)", borderRadius: "4px", textAlign: "center" }}>
+                              <div style={{ fontSize: "1.15rem", fontWeight: 400, color: "#c47a0c", lineHeight: 1 }}>{v}</div>
+                              <div style={{ fontSize: "0.55rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(10,10,10,0.55)", marginTop: "0.3rem" }}>{l}</div>
                             </div>
                           ))}
                         </div>
                       </div>
                     ) : block.isBronze ? (
                       <div>
-                        <p style={{ fontSize: "0.55rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(10,10,10,0.2)", marginBottom: "0.5rem" }}>{block.label}</p>
+                        <p style={{ fontSize: "0.6rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(10,10,10,0.5)", marginBottom: "0.5rem" }}>{block.label}</p>
                         <h3 style={{ fontSize: "1.05rem", fontWeight: 400, color: "#b8720a", marginBottom: "0.9rem", lineHeight: 1.3 }}>{block.heading}</h3>
-                        <p style={{ fontSize: "0.84rem", color: "rgba(10,10,10,0.6)", lineHeight: 1.9, marginBottom: "1.8rem" }}>{block.body}</p>
-                        <div style={{ borderRadius: "4px", overflow: "hidden", background: "rgba(0,0,0,0.02)", border: "1px solid rgba(0,0,0,0.05)", padding: "1rem 0.5rem 0.5rem", marginBottom: "2rem" }}>
+                        <p style={{ fontSize: "0.88rem", color: "rgba(10,10,10,0.8)", lineHeight: 1.9, marginBottom: "1.8rem" }}>{block.body}</p>
+                        <div style={{ borderRadius: "4px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(0,0,0,0.08)", padding: "1rem 0.5rem 0.5rem", marginBottom: "2rem" }}>
                           <ScoreChart data={BRONZE_GAME} annotations={[
-                            { i: 17, label: "9\u20138 ESP", cze: false },
-                            { i: 19, label: "10\u20139 ESP", cze: false },
-                            { i: 21, label: "11\u201310 ESP", cze: false },
+                            { i: 2, label: "2\u20130", cze: true },
+                            { i: 14, label: "7\u20137", cze: false },
+                            { i: 22, label: "11\u201311", cze: false },
                             { i: 23, label: "12\u201311 \u2713", cze: true },
                           ]} />
                         </div>
@@ -1205,7 +1206,7 @@ export default function App() {
                       </div>
                     ) : (
                       <div>
-                        <p style={{ fontSize: "0.55rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(10,10,10,0.2)", marginBottom: "0.5rem" }}>{block.label}</p>
+                        <p style={{ fontSize: "0.6rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(10,10,10,0.5)", marginBottom: "0.5rem" }}>{block.label}</p>
                         <h3 style={{ fontSize: "1.05rem", fontWeight: 400, color: "rgba(10,10,10,0.75)", marginBottom: "0.9rem", lineHeight: 1.3 }}>{block.heading}</h3>
                         <p style={{ fontSize: "0.84rem", color: "rgba(10,10,10,0.6)", lineHeight: 1.9 }}>{block.body}</p>
                       </div>
@@ -1402,7 +1403,7 @@ export default function App() {
 
       {/* ── FOOTER ── */}
       <footer className="site-footer" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "1.8rem 3rem", borderTop: "1px solid rgba(0,0,0,0.04)" }}>
-        <span style={{ fontSize: "0.82rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(10,10,10,0.7)" }}>Czech Mixed</span>
+        <span style={{ fontSize: "0.82rem", fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(10,10,10,0.7)" }}>WBUC2025</span>
         <span style={{ fontFamily: "monospace", fontSize: "0.58rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(10,10,10,0.15)" }}>Czech Republic &middot; National Mixed Team</span>
         <span style={{ fontFamily: "monospace", fontSize: "0.6rem", letterSpacing: "0.08em", color: "rgba(255,170,51,0.6)" }}>WBUC Portim&#227;o 2025 &middot; &#x1F949;</span>
       </footer>
