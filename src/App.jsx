@@ -39,7 +39,7 @@ const TOURNAMENT_NARRATIVE = [
     heading: "Building momentum.",
     body: "Czech Republic opened pool play with back-to-back demolitions \u2014 13\u20133 against Venezuela, 13\u20133 against Lebanon. Calm, structured, efficient. Then came Spain, the pool\u2019s top seed: an 8\u20139 loss that stung but also clarified the task ahead. The team responded with three straight wins, including a nervy 10\u20139 over Australia that went down to the wire. Portim\u00e3o\u2019s heat didn\u2019t slow anyone down.",
     canada: false, isBronze: false,
-    cs: { phase: "Základní skupina", label: "Ne\u2013Út", score: "5 výher \u2013 1 prohra", heading: "Rozjezd ve skupině.", body: "Česko otevřelo základní skupinu dvěma jasnými výhrami, 13:3 nad Venezuelou a 13:3 nad Libanonem. Pak přišlo Španělsko, nejvýš nasazený tým skupiny, a prohra 8:9, která zabolela, ale ukázala, na čem zapracovat. Tým odpověděl třemi výhrami za sebou: 13:8 s Japonskem, 13:9 s Portugalskem a nervózních 10:9 s Austrálií, které se rozhodlo až v závěru." },
+    cs: { phase: "Základní skupina", label: "Ne\u2013Út", score: "5 výher \u2013 1 prohra", heading: "Rozjezd ve skupině.", body: "Česko otevřelo základní skupinu dvěma jasnými výhrami, 13:3 nad Venezuelou a 13:3 nad Libanonem. Se Španělskem, nejvýš nasazeným týmem skupiny, prohrálo o bod 8:9. Zbylé tři zápasy vyhrálo: 13:8 s Japonskem, 13:9 s Portugalskem a 10:9 s Austrálií." },
   },
   {
     phase: "Power Pool F",
@@ -48,7 +48,7 @@ const TOURNAMENT_NARRATIVE = [
     heading: "Two losses. One lesson.",
     body: "The power pool brought Germany and India \u2014 and two consecutive losses. 6\u201313, then 8\u20139. The India defeat, by a single point, was the kind of result that could unravel a team. It didn\u2019t. Czech Republic answered with a composed 13\u20137 win over Great Britain and moved into the playoff bracket carrying something more valuable than a perfect record: the knowledge they could absorb a punch and keep going.",
     canada: false, isBronze: false,
-    cs: { phase: "Power Pool F", label: "St 19. 11.", score: "1 výhra \u2013 2 prohry", heading: "Dvě prohry a odpověď.", body: "V power poolu čekalo Německo a Indie a s nimi dvě prohry za sebou, 6:13 a 8:9. Prohra s Indií o jediný bod mohla tým rozhodit, ale nerozhodila. Česko pak v klidu porazilo Velkou Británii 13:7 a do play-off šlo s vědomím, že umí prohru ustát a hrát dál." },
+    cs: { phase: "Power Pool F", label: "St 19. 11.", score: "1 výhra \u2013 2 prohry", heading: "Prohry s Německem a Indií, výhra nad Británií.", body: "V power poolu Česko prohrálo s Německem 6:13 a s Indií o jediný bod 8:9. Velkou Británii pak porazilo 13:7 a do play-off šlo po výhře." },
   },
   {
     phase: "vs Canada",
@@ -68,7 +68,7 @@ const TOURNAMENT_NARRATIVE = [
     heading: "The hardest game.",
     body: "After a 6\u201310 semifinal loss to Australia, Czechia met Spain in the bronze medal match: the second seed, and the team that had beaten them 8\u20139 in pool play. Czechia scored the first two points and led the whole game, but Spain kept coming back and tied it at 7\u20137, 8\u20138, 9\u20139, 10\u201310 and 11\u201311. With the score at 11\u201311, one point decided the medal, and Czechia scored it. 12\u201311. What the scoreboard couldn\u2019t tell you is what it felt like to stand on that sand with a bronze medal.",
     canada: false, isBronze: true,
-    cs: { phase: "Zápas o bronz", label: "Pá 21. 11. \u00b7 Portimão", score: "12 \u2013 11", heading: "Nejtěžší zápas.", body: "Po semifinálové prohře 6:10 s Austrálií čekalo Česko v zápase o bronz Španělsko, druhý nasazený tým a soupeř, který ho porazil 8:9 už ve skupině. Česko dalo první dva body a vedlo celý zápas, ale Španělsko se pořád vracelo a vyrovnalo na 7:7, 8:8, 9:9, 10:10 i 11:11. Za stavu 11:11 rozhodoval o medaili jeden bod a ten dalo Česko. 12:11. Jaký to byl pocit stát s bronzovou medailí na tom písku, z výsledkové tabule nevyčteš." },
+    cs: { phase: "Zápas o bronz", label: "Pá 21. 11. \u00b7 Portimão", score: "12 \u2013 11", heading: "Bronz za stavu 11:11.", body: "Po semifinálové prohře 6:10 s Austrálií čekalo Česko v zápase o bronz Španělsko, druhý nasazený tým a soupeř, který ho porazil 8:9 už ve skupině. Česko dalo první dva body a vedlo celý zápas, ale Španělsko se pořád vracelo a vyrovnalo na 7:7, 8:8, 9:9, 10:10 i 11:11. O medaili tak rozhodoval jeden bod. Dalo ho Česko a vyhrálo 12:11." },
     gameData: BRONZE_GAME,
   },
 ];
@@ -222,6 +222,7 @@ const T = {
     canada_quote: "Every offensive point scored, against a team that had won all nine of its games.", final_point: "The final point \u00b7 two camera angles", op_canada: "Canada", op_spain: "Spain",
     nav_wbuc: "WBUC", nav_results: "Results", nav_bracket: "Bracket", nav_gallery: "Gallery", nav_after: "After", nav_team: "Team",
     bronze_btn: "🥉 Bronze",
+    hero_line: "13 games. 9 wins. One point decided everything.",
     hero_event: "World Beach Ultimate Championship",
     hero_games: "games", hero_record: "record", hero_final: "bronze final", hero_scroll: "Scroll",
     s01: "Road to Bronze", s01sub: "Portimão, Portugal · November 2025",
@@ -236,10 +237,10 @@ const T = {
     emotions_label: "Emotions",
     emotions_sad: "The hardest moments",
     emotions_sad_sub: "After the semifinal · 6–10 against Australia",
-    emotions_sad_body: "Some things don't show up in the scoreline. The semifinal loss to Australia wasn't just a game — it was the end of a dream that had carried the team across an ocean. These are the moments right after the final point. Before the bronze. Before the medals. When it just hurt.",
+    emotions_sad_body: "Some things don't show up in the scoreline. The semifinal loss to Australia wasn't just a game — it was the end of the team's run at the final. These are the moments right after the final point. Before the bronze. Before the medals. When it just hurt.",
     emotions_joy: "The sweetest moments",
     emotions_joy_sub: "After the bronze · 12–11 against Spain",
-    emotions_joy_body: "Twenty minutes later, everything changed. The bronze medal game went to 12–11, and Czech Republic got the last point. What followed wasn't just celebration — it was release. A week of tension, three losses, and one final answer. These are the moments when it all came flooding out.",
+    emotions_joy_body: "That same afternoon, everything changed. The bronze medal game went to 12–11, and Czech Republic got the last point. What followed wasn't just celebration — it was release. A week of tension, four losses, and one final answer. These are the moments when it all came flooding out.",
     gallery_hint: "click to expand · ← → to navigate",
     team_label: "Team", team_section: "Czech Republic Mixed",
     team_sub: "WBUC Portimão 2025 · Bronze Medal · 14 players",
@@ -256,24 +257,25 @@ const T = {
     canada_quote: "Všechny útočné body proměněné, proti týmu, který vyhrál všech devět předchozích zápasů.", final_point: "Poslední bod \u00b7 dva úhly kamery", op_canada: "Kanada", op_spain: "Španělsko",
     nav_wbuc: "WBUC", nav_results: "Výsledky", nav_bracket: "Pavouk", nav_gallery: "Fotky", nav_after: "Po turnaji", nav_team: "Tým",
     bronze_btn: "🥉 Bronz",
+    hero_line: "13 zápasů, 9 výher a bronz o jediný bod.",
     hero_event: "Mistrovství světa v plážovém ultimate",
     hero_games: "zápasů", hero_record: "bilance", hero_final: "finále o bronz", hero_scroll: "Scroll",
     s01: "Cesta za bronzem", s01sub: "Portimão, Portugalsko · Listopad 2025",
     s02: "Výsledky zápasů",  s02sub: "9 výher · 4 porážky · Bronzová medaile",
     s03: "Pavouk turnaje",   s03sub: "Play-off (1–16) · Mixed divize",
     s04: "Fotky",            s04sub: "Portimão 2025 · Czech Mixed 2026",
-    s05: "Po turnaji",     s05sub: "Týden, který nezapomeneme",
+    s05: "Po turnaji",     s05sub: "Poslední bod, sestřihy a fotky",
     after_moment: "Poslední bod",
-    after_moment_sub: "Dvě kamery · jeden moment · 12–11",
+    after_moment_sub: "Záznam ze dvou kamer · 12:11",
     after_reels: "Sestřihy",
     after_more: "Z turnaje",
     emotions_label: "Emoce",
     emotions_sad: "Nejtěžší chvíle",
-    emotions_sad_sub: "Po semifinále · 6–10 proti Austrálii",
-    emotions_sad_body: "Některé věci se v skóre neobjeví. Prohra v semifinále s Austrálií nebyl jen zápas — byl to konec snu, který tým přenesl přes oceán. Tohle jsou chvíle hned po posledním bodu. Před bronzem. Před medailemi. Kdy to prostě bolelo.",
+    emotions_sad_sub: "Po semifinále · 6:10 s Austrálií",
+    emotions_sad_body: "Fotky hned po posledním bodu semifinále. Česko prohrálo s Austrálií 6:10 a přišlo o finále. Ještě ten den odpoledne hrálo o bronz.",
     emotions_joy: "Nejkrásnější chvíle",
-    emotions_joy_sub: "Po bronzu · 12–11 proti Španělsku",
-    emotions_joy_body: "O dvacet minut později se všechno změnilo. Zápas o bronz skončil 12–11 a Česko získalo poslední bod. To, co následovalo, nebyla jen oslava — bylo to uvolnění. Týden napětí, tři prohry a jedna finální odpověď. Tohle jsou chvíle, kdy to všechno vyplavalo na povrch.",
+    emotions_joy_sub: "Po zápase o bronz · 12:11 se Španělskem",
+    emotions_joy_body: "Zápas o bronz začal čtyři hodiny po začátku semifinále. Za stavu 11:11 dalo Česko poslední bod a porazilo Španělsko 12:11. Fotky jsou z oslavy hned po něm.",
     gallery_hint: "klikni pro zvětšení · ← → pro procházení",
     team_label: "Tým", team_section: "Česká republika Mixed",
     team_sub: "WBUC Portimão 2025 · Bronzová medaile · 14 hráčů",
@@ -1107,7 +1109,7 @@ export default function App() {
           <p style={{ fontSize: "0.72rem", fontWeight: 300, letterSpacing: "0.3em", textTransform: "uppercase", color: "rgba(10,10,10,0.35)", animation: "fi 1s 0.2s both" }}>{t.hero_event}</p>
           <h1 style={{ fontSize: "clamp(3rem, 8vw, 6rem)", fontWeight: 300, lineHeight: 1.0, letterSpacing: "-0.02em", color: "rgba(10,10,10,0.88)", animation: "fi 1s 0.35s both" }}>Czech Republic</h1>
           <h1 style={{ fontSize: "clamp(3rem, 8vw, 6rem)", fontWeight: 300, lineHeight: 1.0, letterSpacing: "-0.02em", color: "#c07a00", animation: "fi 1s 0.5s both" }}>Bronze Medal.</h1>
-          <p style={{ fontSize: "0.78rem", fontWeight: 300, letterSpacing: "0.06em", color: "rgba(10,10,10,0.38)", marginTop: "0.6rem", animation: "fi 1s 0.65s both", maxWidth: 420, textAlign: "center", lineHeight: 1.7 }}>13 games. 9 wins. One point decided everything.</p>
+          <p style={{ fontSize: "0.78rem", fontWeight: 300, letterSpacing: "0.06em", color: "rgba(10,10,10,0.38)", marginTop: "0.6rem", animation: "fi 1s 0.65s both", maxWidth: 420, textAlign: "center", lineHeight: 1.7 }}>{t.hero_line}</p>
           <div style={{ display: "flex", alignItems: "center", gap: "2.5rem", marginTop: "1.5rem", animation: "fi 1s 0.7s both" }}>
             {[["13", t.hero_games], ["9W – 4L", t.hero_record], ["12–11", t.hero_final]].map(([v, l]) => (
               <div key={l} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.3rem" }}>
