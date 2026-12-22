@@ -34,19 +34,21 @@ const BRONZE_GAME = {
 const TOURNAMENT_NARRATIVE = [
   {
     phase: "Pool Play",
-    label: "Mon\u2013Wed",
+    label: "Sun\u2013Tue",
     score: "5W \u2013 1L",
     heading: "Building momentum.",
     body: "Czech Republic opened pool play with back-to-back demolitions \u2014 13\u20133 against Venezuela, 13\u20133 against Lebanon. Calm, structured, efficient. Then came Spain, the pool\u2019s top seed: an 8\u20139 loss that stung but also clarified the task ahead. The team responded with three straight wins, including a nervy 10\u20139 over Australia that went down to the wire. Portim\u00e3o\u2019s heat didn\u2019t slow anyone down.",
     canada: false, isBronze: false,
+    cs: { phase: "Základní skupina", label: "Ne\u2013Út", score: "5 výher \u2013 1 prohra", heading: "Rozjezd ve skupině.", body: "Česko otevřelo základní skupinu dvěma jasnými výhrami, 13:3 nad Venezuelou a 13:3 nad Libanonem. Pak přišlo Španělsko, nejvýš nasazený tým skupiny, a prohra 8:9, která zabolela, ale ukázala, na čem zapracovat. Tým odpověděl třemi výhrami za sebou: 13:8 s Japonskem, 13:9 s Portugalskem a nervózních 10:9 s Austrálií, které se rozhodlo až v závěru." },
   },
   {
     phase: "Power Pool F",
-    label: "Wed\u2013Thu",
+    label: "Wed 19 Nov",
     score: "1W \u2013 2L",
     heading: "Two losses. One lesson.",
     body: "The power pool brought Germany and India \u2014 and two consecutive losses. 6\u201313, then 8\u20139. The India defeat, by a single point, was the kind of result that could unravel a team. It didn\u2019t. Czech Republic answered with a composed 13\u20137 win over Great Britain and moved into the playoff bracket carrying something more valuable than a perfect record: the knowledge they could absorb a punch and keep going.",
     canada: false, isBronze: false,
+    cs: { phase: "Power Pool F", label: "St 19. 11.", score: "1 výhra \u2013 2 prohry", heading: "Dvě prohry a odpověď.", body: "V power poolu čekalo Německo a Indie a s nimi dvě prohry za sebou, 6:13 a 8:9. Prohra s Indií o jediný bod mohla tým rozhodit, ale nerozhodila. Česko pak v klidu porazilo Velkou Británii 13:7 a do play-off šlo s vědomím, že umí prohru ustát a hrát dál." },
   },
   {
     phase: "vs Canada",
@@ -55,6 +57,7 @@ const TOURNAMENT_NARRATIVE = [
     heading: "Ahead from the first point.",
     body: "Canada came into the quarterfinal 9\u20130 and seeded 8th; Czechia were seeded 18th. Czechia broke on the very first point and never gave up the lead. Canada drew level five times, up to 5\u20135, before Czechia scored three in a row: a hold to 6\u20135, a break to 7\u20135 just before half and another hold to 8\u20135 after it. Czechia scored on all 10 of its offensive points and Canada did not get a single break. The last points took up to eight minutes each, and Czechia closed it out 12\u20139. It was Canada\u2019s only loss of the tournament.",
     canada: true, isBronze: false,
+    cs: { phase: "Proti Kanadě", label: "Čt 20. 11.", score: "12 \u2013 9", heading: "Ve vedení od prvního bodu.", body: "Kanada šla do čtvrtfinále s bilancí 9:0 a nasazená jako osmá, Česko bylo nasazené jako osmnácté. Česko dalo hned první bod breakem a vedení už nepustilo. Kanada pětkrát vyrovnala, naposledy na 5:5, a pak Česko dalo tři body za sebou: z útoku na 6:5, breakem na 7:5 těsně před poločasem a po poločase z útoku na 8:5. Česko proměnilo všech 10 útočných bodů a Kanada nedala ani jeden break. Poslední body trvaly i osm minut a zápas skončil 12:9. Pro Kanadu to byla jediná prohra na turnaji.", stats: [["10 / 10", "proměněných útočných bodů"], ["2 \u2013 0", "breaky (CZE \u2013 CAN)"], ["12\u20139", "konečné skóre"]] },
     gameData: CANADA_GAME,
     stats: [["10 / 10", "offensive points scored"], ["2 \u2013 0", "breaks (CZE \u2013 CAN)"], ["12\u20139", "final score"]],
   },
@@ -65,6 +68,7 @@ const TOURNAMENT_NARRATIVE = [
     heading: "The hardest game.",
     body: "After a 6\u201310 semifinal loss to Australia, Czechia met Spain in the bronze medal match: the second seed, and the team that had beaten them 8\u20139 in pool play. Czechia scored the first two points and led the whole game, but Spain kept coming back and tied it at 7\u20137, 8\u20138, 9\u20139, 10\u201310 and 11\u201311. With the score at 11\u201311, one point decided the medal, and Czechia scored it. 12\u201311. What the scoreboard couldn\u2019t tell you is what it felt like to stand on that sand with a bronze medal.",
     canada: false, isBronze: true,
+    cs: { phase: "Zápas o bronz", label: "Pá 21. 11. \u00b7 Portimão", score: "12 \u2013 11", heading: "Nejtěžší zápas.", body: "Po semifinálové prohře 6:10 s Austrálií čekalo Česko v zápase o bronz Španělsko, druhý nasazený tým a soupeř, který ho porazil 8:9 už ve skupině. Česko dalo první dva body a vedlo celý zápas, ale Španělsko se pořád vracelo a vyrovnalo na 7:7, 8:8, 9:9, 10:10 i 11:11. Za stavu 11:11 rozhodoval o medaili jeden bod a ten dalo Česko. 12:11. Jaký to byl pocit stát s bronzovou medailí na tom písku, z výsledkové tabule nevyčteš." },
     gameData: BRONZE_GAME,
   },
 ];
@@ -215,6 +219,7 @@ const JOYFUL_PHOTOS = [
 
 const T = {
   en: {
+    canada_quote: "Every offensive point scored, against a team that had won all nine of its games.", final_point: "The final point \u00b7 two camera angles", op_canada: "Canada", op_spain: "Spain",
     nav_wbuc: "WBUC", nav_results: "Results", nav_bracket: "Bracket", nav_gallery: "Gallery", nav_after: "After", nav_team: "Team",
     bronze_btn: "🥉 Bronze",
     hero_event: "World Beach Ultimate Championship",
@@ -248,6 +253,7 @@ const T = {
     bracket_upset: "Upset", bracket_path: "Czech path highlighted",
   },
   cz: {
+    canada_quote: "Všechny útočné body proměněné, proti týmu, který vyhrál všech devět předchozích zápasů.", final_point: "Poslední bod \u00b7 dva úhly kamery", op_canada: "Kanada", op_spain: "Španělsko",
     nav_wbuc: "WBUC", nav_results: "Výsledky", nav_bracket: "Pavouk", nav_gallery: "Fotky", nav_after: "Po turnaji", nav_team: "Tým",
     bronze_btn: "🥉 Bronz",
     hero_event: "Mistrovství světa v plážovém ultimate",
@@ -1138,8 +1144,8 @@ export default function App() {
           <div style={{ position: "relative" }}>
             <div className="tl-line" style={{ position: "absolute", left: 110, top: 0, bottom: 0, width: 1, background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.08) 10%, rgba(0,0,0,0.08) 90%, transparent)", pointerEvents: "none" }} />
 
-            {TOURNAMENT_NARRATIVE.map((block, i) => (
-              <Fade key={block.phase} delay={i * 0.08}>
+            {TOURNAMENT_NARRATIVE.map(raw => (lang === "cz" && raw.cs ? { ...raw, ...raw.cs } : raw)).map((block, i) => (
+              <Fade key={i} delay={i * 0.08}>
                 <div style={{ display: "flex", gap: 0, position: "relative" }}>
                   {/* Left: label + score */}
                   <div className="tl-label" style={{ width: 110, flexShrink: 0, paddingRight: "1.5rem", paddingTop: "0.15rem", textAlign: "right" }}>
@@ -1160,11 +1166,11 @@ export default function App() {
                         <p style={{ fontSize: "0.88rem", color: "rgba(10,10,10,0.8)", lineHeight: 1.9, marginBottom: "1.4rem" }}>{block.body}</p>
                         <div style={{ borderLeft: "3px solid rgba(255,170,51,0.45)", paddingLeft: "1.2rem", marginBottom: "1.8rem" }}>
                           <p style={{ fontSize: "0.98rem", fontWeight: 400, color: "rgba(10,10,10,0.7)", lineHeight: 1.65, fontStyle: "italic" }}>
-                            &#8220;Every offensive point scored, against a team that had won all nine of its games.&#8221;
+                            &#8220;{t.canada_quote}&#8221;
                           </p>
                         </div>
                         <div style={{ marginBottom: "1.8rem", borderRadius: "4px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(0,0,0,0.08)", padding: "1rem 0.5rem 0.5rem" }}>
-                          <ScoreChart data={CANADA_GAME} annotations={[
+                          <ScoreChart data={{ ...CANADA_GAME, opName: t.op_canada }} annotations={[
                             { i: 1, label: "1\u20130 break", cze: true },
                             { i: 10, label: "5\u20135", cze: false },
                             { i: 13, label: "8\u20135", cze: true },
@@ -1186,7 +1192,7 @@ export default function App() {
                         <h3 style={{ fontSize: "1.05rem", fontWeight: 400, color: "#b8720a", marginBottom: "0.9rem", lineHeight: 1.3 }}>{block.heading}</h3>
                         <p style={{ fontSize: "0.88rem", color: "rgba(10,10,10,0.8)", lineHeight: 1.9, marginBottom: "1.8rem" }}>{block.body}</p>
                         <div style={{ borderRadius: "4px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(0,0,0,0.08)", padding: "1rem 0.5rem 0.5rem", marginBottom: "2rem" }}>
-                          <ScoreChart data={BRONZE_GAME} annotations={[
+                          <ScoreChart data={{ ...BRONZE_GAME, opName: t.op_spain }} annotations={[
                             { i: 2, label: "2\u20130", cze: true },
                             { i: 14, label: "7\u20137", cze: false },
                             { i: 22, label: "11\u201311", cze: false },
@@ -1196,7 +1202,7 @@ export default function App() {
                         {/* The final point — two camera angles */}
                         <div style={{ marginBottom: "3.5rem" }}>
                           <p style={{ fontSize: "0.52rem", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(255,170,51,0.5)", marginBottom: "0.9rem" }}>
-                            The final point &middot; two camera angles
+                            {t.final_point}
                           </p>
                           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
                             <VideoClip src="reel-1.mp4" aspect="9/16" />
