@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { Analytics } from '@vercel/analytics/react';
 
 // ── DATA ──────────────────────────────────────────────────────────────────────
 
@@ -1416,6 +1417,7 @@ export default function App() {
         <span style={{ fontFamily: "monospace", fontSize: "0.6rem", letterSpacing: "0.08em", color: "rgba(255,170,51,0.6)" }}>WBUC Portim&#227;o 2025 &middot; &#x1F949;</span>
       </footer>
 
+      <Analytics />
     </div>
   );
 }
